@@ -8,16 +8,16 @@ En la carpeta `library/classes` crea un archivo con el nombre `user.php` en el c
 
 ```
 library/
-	css/
-		styles.css
-	js/
-		*.js
-	images/
-		*.jpg, *.png
-	classes/
-		conexion.php
-------> user.php
-	index.php
+  css/
+    styles.css
+  js/
+    app.js
+  images/
+    *.jpg, *.png
+  classes/
+    conexion.php
+    user.php
+  index.php
 ```
 
 #### 2. Definición de la clase `User` y el método para iniciar sesión `Login()`
@@ -75,7 +75,7 @@ class User {
                 // o la contraseña son erroneos y debe regresar null
                 return null;
             }
-        } catch ($ex) {
+        } catch (Exception $ex) {
             echo "Exception: $ex";
         }
     }
