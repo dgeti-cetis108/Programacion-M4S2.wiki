@@ -141,7 +141,7 @@ if (isset($_SESSION['username'])) {
 
  En el mismo archivo `login.php` agrega el siguiente código debajo del código PHP:
 
-```php+HTML
+```php
 <!DOCTYPE html>
 <html lang="en">
 <head>
