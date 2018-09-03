@@ -1,6 +1,11 @@
-## Proyecto de control de usuarios de biblioteca
+## Proyecto de Biblioteca
 
-### Primera etapa del proyecto
+### Primera etapa (Base de datos + Conexion)
+
+- Se creará la base de datos `library` y la tabla `users` con un registro inicial.
+
+- Se definirá la estructura de directorios y archivos que contendrá el proyecto.
+- Se creará la clase `Conexion` y se probará su funcionalidad al conectar desde PHP al servidor de base de datos MySQL instalado localmente.
 
 #### 1. Base de datos MySQL
 
@@ -32,22 +37,22 @@ En la carpeta de publicación de apache crea los siguientes directorios y archiv
 
 > **Carpeta de publicación de apache**
 > Windows: `C:\xampp\htdocs`
+>
 > macOS: `/Applications/XAMPP/htdocs`
 
 ```
-library/
-  css/
-    styles.css
-  js/
-    app.js
-  images/
-    *.jpg, *.png
-  classes/
-    conexion.php
-  index.php
+library
+├── classes/
+│   └── conexion.php
+├── css/
+│   └── styles.css
+├── images/
+├── js/
+│   └── app.js
+└── index.php
 ```
 
-3. #### Clase `Conexion`
+#### 3. Clase `Conexion`
 
 Edita el archivo `library/classes/conexion.php` y agrega el siguiente código:
 
@@ -55,11 +60,11 @@ Edita el archivo `library/classes/conexion.php` y agrega el siguiente código:
 <?php
 // La clase mysqli: Representa una conexión entre PHP y una base de datos MySQL
 class Conexion extends \mysqli {
-    public $host = '127.0.0.1';
-    public $username = 'root';
-    public $password = '';
-    public $dbname = 'library';
-    public $port = 3306;
+    private $host = '127.0.0.1';
+    private $username = 'root';
+    private $password = '';
+    private $dbname = 'library';
+    private $port = 3306;
     
     public function __construct() {
         // El constructor de la clase padre realiza la conexión a MySQL
@@ -69,7 +74,7 @@ class Conexion extends \mysqli {
 }
 ```
 
-4. #### Probando la clase `Conexion`
+#### 4. Probando la clase `Conexion`
 
 Edita el archivo `library/index.php` y agrega el siguiente código:
 
@@ -99,4 +104,28 @@ try {
     echo "Excepción: $ex";
 }
 ```
+
+Abre en el navegador web de tu preferencia la siguiente dirección [http://localhost/library](http://localhost/library)
+
+El resultado esperado es el mostrado en la imagen a continuación:
+
+![resultado](./imgs/biblioteca-primera-etapa-resultado.png)
+
+**Ejercicio:** cambia el valor del id por otro valor distinto a 1 y vuelve a probar el sitio.
+
+Deberás encontrar el siguiente resultado en caso de estar correcto:
+
+![resultado no encontrado](./imgs/biblioteca-primera-etapa-resultado-no-encontrado.png)
+
+#### Referencias
+
+[MySQL: CREATE DATABASE](http://www.mysqltutorial.org/mysql-create-database/)
+
+[MySQL: CREATE TABLE](http://www.mysqltutorial.org/mysql-create-table/)
+
+[MYSQL: INSERT](http://www.mysqltutorial.org/mysql-insert-statement.aspx)
+
+[PHP: Clases y objetos](http://php.net/manual/es/language.oop5.php)
+
+[PHP: Extensión MySQL mejorada (mysqli)](https://secure.php.net/manual/es/book.mysqli.php)
 

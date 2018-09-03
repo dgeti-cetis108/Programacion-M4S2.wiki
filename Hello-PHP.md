@@ -2,7 +2,7 @@
 
 Utilizando el editor de código <u>[Visual Studio Code](https://code.visualstudio.com/)</u> o el que sea de tu agrado, crearemos una página *php* dentro de la carpeta de publicación de Apache HTTP web server.
 
-La carpeta de publicación de apache es `c:\xampp\htdocs` dentro de esta deberás crear una carpeta llamada `hello-php`.
+La carpeta de publicación de apache es `c:\xampp\htdocs` dentro de ésta deberás crear una carpeta llamada `hello-php`.
 
 Con visual studio code abre la carpeta `hello-php` recién creada. Crea un archivo llamado `index.php` y coloca el siguiente código dentro.
 
