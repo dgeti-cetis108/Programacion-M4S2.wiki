@@ -28,6 +28,8 @@ Edita el archivo `library/classes/user.php` y agrega el siguiente código:
 
 ```php
 <?php
+require_once 'conexion.php';
+
 class User {
     // Se define una propiedad por cada campo de la tabla users
     // de preferencia con el mismo nombre de los campos de la tabla

@@ -212,6 +212,8 @@ library
 └── logout.php
 ```
 
+
+
 #### 6. Probando el inicio de sesión
 
 En el navegador web de tu preferencia ingresa a la siguiente url [http://localhost/library](http://localhost/library) el resultado esperado es el siguiente:
